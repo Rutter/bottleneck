@@ -2906,7 +2906,7 @@
 	                  });
 	                  return _this3.connection.__scriptFn__(name).apply(void 0, _toConsumableArray(arr));
 	                })["catch"](function (e) {
-	                  if (e.message === "SETTINGS_KEY_NOT_FOUND") {
+	                  if (e.message.endsWith("SETTINGS_KEY_NOT_FOUND")) {
 	                    if (name === "heartbeat") {
 	                      return _this3.Promise.resolve();
 	                    } else {
@@ -2914,7 +2914,7 @@
 	                        return _this3.runScript(name, args);
 	                      });
 	                    }
-	                  } else if (e.message === "UNKNOWN_CLIENT") {
+	                  } else if (e.message.endsWith("UNKNOWN_CLIENT")) {
 	                    return _this3.runScript("register_client", [_this3.instance.queued()]).then(function () {
 	                      return _this3.runScript(name, args);
 	                    });
